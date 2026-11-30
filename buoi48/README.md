@@ -4,7 +4,7 @@ Dự án mở rộng từ bài Buổi 47, hoàn thiện ba phần: **xử lý l�
 
 ## Link Deploy (Vercel)
 
-- *(Sẽ cập nhật sau)*
+- [https://f8-k20-fs-w2xp.vercel.app](https://f8-k20-fs-w2xp.vercel.app)
 
 ---
 
