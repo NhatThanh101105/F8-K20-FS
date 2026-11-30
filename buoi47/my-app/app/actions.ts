@@ -5,7 +5,9 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 
-const sql = neon((process.env.DATABASE_URL || process.env.POSTGRES_URL)!);
+function getSql() {
+  return neon((process.env.DATABASE_URL || process.env.POSTGRES_URL)!);
+}
 
 const InvoiceSchema = z.object({
   customerId: z.coerce
@@ -30,6 +32,7 @@ export async function createInvoice(formData: FormData) {
 
   const date = new Date().toISOString().split("T")[0];
 
+  const sql = getSql();
   await sql`
     INSERT INTO invoices (customer_id, amount, status, date)
     VALUES (${customerId}, ${amount}, ${status}, ${date})
@@ -47,6 +50,7 @@ export async function updateInvoice(id: string, formData: FormData) {
     status: formData.get("status"),
   });
 
+  const sql = getSql();
   await sql`
     UPDATE invoices
     SET customer_id = ${customerId}, amount = ${amount}, status = ${status}
@@ -59,6 +63,7 @@ export async function updateInvoice(id: string, formData: FormData) {
 }
 
 export async function deleteInvoice(id: string) {
+  const sql = getSql();
   await sql`
     DELETE FROM invoices
     WHERE id = ${id}

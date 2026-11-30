@@ -1,6 +1,9 @@
 import { neon } from "@neondatabase/serverless";
+import { connection } from "next/server";
 
-const sql = neon((process.env.DATABASE_URL || process.env.POSTGRES_URL)!);
+function getSql() {
+  return neon((process.env.DATABASE_URL || process.env.POSTGRES_URL)!);
+}
 
 export interface Invoice {
   id: string;
@@ -26,7 +29,9 @@ export interface Customer {
 const ITEMS_PER_PAGE = 5;
 
 export async function fetchLatestInvoices(): Promise<Invoice[]> {
+  await connection();
   try {
+    const sql = getSql();
     const data = await sql`
       SELECT invoices.id, invoices.amount, invoices.status, invoices.date, customers.name
       FROM invoices
@@ -46,8 +51,10 @@ export async function fetchFilteredInvoices(
   search: string,
   currentPage: number
 ): Promise<Invoice[]> {
+  await connection();
   const offset = (currentPage - 1) * ITEMS_PER_PAGE;
   try {
+    const sql = getSql();
     const data = await sql`
       SELECT invoices.id, invoices.amount, invoices.status, invoices.date, customers.name
       FROM invoices
@@ -65,8 +72,10 @@ export async function fetchFilteredInvoices(
 }
 
 export async function fetchTotalPages(search: string): Promise<number> {
+  await connection();
   const limit = ITEMS_PER_PAGE;
   try {
+    const sql = getSql();
     const data = await sql`
       SELECT COUNT(*) AS total 
       FROM invoices 
@@ -82,7 +91,9 @@ export async function fetchTotalPages(search: string): Promise<number> {
 }
 
 export async function fetchCustomers(): Promise<Customer[]> {
+  await connection();
   try {
+    const sql = getSql();
     const data = await sql`
       SELECT id, name FROM customers ORDER BY id;
     `;
@@ -94,7 +105,9 @@ export async function fetchCustomers(): Promise<Customer[]> {
 }
 
 export async function fetchInvoiceById(id: string): Promise<InvoiceForm | null> {
+  await connection();
   try {
+    const sql = getSql();
     const data = await sql`
       SELECT id, customer_id, amount, status
       FROM invoices
