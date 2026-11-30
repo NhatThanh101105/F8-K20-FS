@@ -5,7 +5,7 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 
-const sql = neon(process.env.DATABASE_URL!);
+const sql = neon((process.env.DATABASE_URL || process.env.POSTGRES_URL)!);
 
 const InvoiceSchema = z.object({
   customerId: z.coerce
