@@ -1,0 +1,12 @@
+{
+  "name": "buoi51-k20-books",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "db:setup": "node --env-file=.env src/run-sql.js src/setup.sql",
+    "queries": "node --env-file=.env src/queries.js"
+  },
+  "dependencies": {
+    "pg": "^8.23.1"
+  }
+}
