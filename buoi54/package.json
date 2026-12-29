@@ -1,0 +1,26 @@
+{
+  "name": "buoi54-library-auth-api",
+  "version": "1.0.0",
+  "description": "Express API quan ly thu vien voi phan quyen reader/librarian bang Drizzle ORM, bcrypt va jsonwebtoken",
+  "type": "module",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "drizzle-kit migrate",
+    "db:seed": "node src/db/seed.js",
+    "hash": "node src/scripts/hash-password.js"
+  },
+  "dependencies": {
+    "bcrypt": "^6.0.0",
+    "dotenv": "^17.2.3",
+    "drizzle-orm": "^0.45.4",
+    "express": "^5.1.0",
+    "jsonwebtoken": "^9.0.3",
+    "pg": "^8.16.3"
+  },
+  "devDependencies": {
+    "drizzle-kit": "^0.31.11"
+  }
+}
